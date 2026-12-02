@@ -137,7 +137,7 @@ export default function DashboardPage() {
           </div>
         </header>
 
-        {activeSection === "brands" ? <BrandStudio brands={brands} initialBrandId={activeBrand === "all" ? brands[0]?.id : activeBrand} onBrandsChange={setBrands} onCreateBrand={() => setShowBrandModal(true)} onBack={() => setActiveSection("overview")} /> : <div className="page-content">
+        {activeSection === "brands" ? <BrandStudio brands={brands} initialBrandId={activeBrand === "all" ? brands[0]?.id : activeBrand} onBrandsChange={(updated) => { setBrands(updated); if (activeBrand !== "all" && !updated.some((brand) => brand.id === activeBrand)) setActiveBrand(updated[0]?.id ?? "all"); }} onCreateBrand={() => setShowBrandModal(true)} onBack={() => setActiveSection("overview")} /> : <div className="page-content">
           <div className="welcome-row">
             <div><div className="eyebrow"><span className="eyebrow-dot" /> YOUR CREATIVE WORKSPACE</div><h1>Make something <span>worth sharing.</span></h1><p className="welcome-subtitle">Your social media command centre. Ideas, content and campaigns — all in one place.</p></div>
             <button className="primary-button" onClick={() => setShowBrandModal(true)}><Plus size={17} /> Add a brand</button>
