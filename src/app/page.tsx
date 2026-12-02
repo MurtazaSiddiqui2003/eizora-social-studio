@@ -113,7 +113,7 @@ export default function DashboardPage() {
         <div className="side-label brands-label">YOUR BRANDS <button onClick={() => setShowBrandModal(true)} aria-label="Add brand"><Plus size={15} /></button></div>
         <div className="brand-list">
           {brands.length === 0 ? <div className="brand-list-empty">Your brand profiles will appear here.</div> : brands.map((brand) => (
-            <button key={brand.id} className={`brand-list-item ${activeBrand === brand.id ? "brand-list-active" : ""}`} onClick={() => setActiveBrand(brand.id)}>
+            <button key={brand.id} className={`brand-list-item ${activeBrand === brand.id ? "brand-list-active" : ""}`} onClick={() => { setActiveBrand(brand.id); setActiveSection("brands"); }}>
               <span className="mini-brand-avatar" style={{ background: brand.primaryColor }}>{initials(brand.name)}</span>
               <span>{brand.name}</span>
             </button>
@@ -137,7 +137,7 @@ export default function DashboardPage() {
           </div>
         </header>
 
-        {activeSection === "brands" ? <BrandStudio brands={brands} onBrandsChange={setBrands} onCreateBrand={() => setShowBrandModal(true)} onBack={() => setActiveSection("overview")} /> : <div className="page-content">
+        {activeSection === "brands" ? <BrandStudio brands={brands} initialBrandId={activeBrand === "all" ? brands[0]?.id : activeBrand} onBrandsChange={setBrands} onCreateBrand={() => setShowBrandModal(true)} onBack={() => setActiveSection("overview")} /> : <div className="page-content">
           <div className="welcome-row">
             <div><div className="eyebrow"><span className="eyebrow-dot" /> YOUR CREATIVE WORKSPACE</div><h1>Make something <span>worth sharing.</span></h1><p className="welcome-subtitle">Your social media command centre. Ideas, content and campaigns — all in one place.</p></div>
             <button className="primary-button" onClick={() => setShowBrandModal(true)}><Plus size={17} /> Add a brand</button>
@@ -168,7 +168,7 @@ export default function DashboardPage() {
 
             <section className="content-panel brand-panel">
               <div className="panel-heading"><div><h3>Your brands</h3><p>Switch between the identities you manage.</p></div><button className="icon-button small-plus" onClick={() => setShowBrandModal(true)} aria-label="Add brand"><Plus size={17} /></button></div>
-              {brands.length === 0 ? <div className="empty-brands"><div className="empty-visual"><div><Layers3 size={25} /></div><span className="empty-spark spark-a">✦</span><span className="empty-spark spark-b">✧</span></div><strong>Your brand universe starts here.</strong><p>Create a profile for every brand you manage. Each one gets its own voice, audience and identity.</p><button className="secondary-button" onClick={() => setShowBrandModal(true)}><Plus size={15} /> Create your first brand</button></div> : <div className="brand-cards">{brands.slice(0, 4).map((brand) => <button className="brand-card" key={brand.id} onClick={() => setActiveBrand(brand.id)}><span className="mini-brand-avatar large" style={{ background: brand.primaryColor }}>{initials(brand.name)}</span><span className="brand-card-copy"><strong>{brand.name}</strong><small>{brand.industry || "Brand profile"}</small></span><ArrowUpRight size={15} /></button>)}</div>}
+              {brands.length === 0 ? <div className="empty-brands"><div className="empty-visual"><div><Layers3 size={25} /></div><span className="empty-spark spark-a">✦</span><span className="empty-spark spark-b">✧</span></div><strong>Your brand universe starts here.</strong><p>Create a profile for every brand you manage. Each one gets its own voice, audience and identity.</p><button className="secondary-button" onClick={() => setShowBrandModal(true)}><Plus size={15} /> Create your first brand</button></div> : <div className="brand-cards">{brands.slice(0, 4).map((brand) => <button className="brand-card" key={brand.id} onClick={() => { setActiveBrand(brand.id); setActiveSection("brands"); }}><span className="mini-brand-avatar large" style={{ background: brand.primaryColor }}>{initials(brand.name)}</span><span className="brand-card-copy"><strong>{brand.name}</strong><small>{brand.industry || "Brand profile"}</small></span><ArrowUpRight size={15} /></button>)}</div>}
             </section>
           </div>
           <footer className="page-footer"><span>© 2026 Eizora Labs</span><span>We build. We improve. We grow.</span><a href="mailto:hello@eizoralabs.com"><CircleHelp size={13} /> Need help?</a></footer>
