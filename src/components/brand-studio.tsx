@@ -32,6 +32,10 @@ export default function BrandStudio({ brands, initialBrandId, onBrandsChange, on
   const [error, setError] = useState("");
 
   useEffect(() => {
+    if (initialBrandId && initialBrandId !== selectedId) setSelectedId(initialBrandId);
+  }, [initialBrandId, selectedId]);
+
+  useEffect(() => {
     setForm(selected ?? null);
     setPillarsText(selected?.contentPillars.join("\n") ?? "");
     setMessage("");
