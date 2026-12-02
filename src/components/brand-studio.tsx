@@ -7,6 +7,7 @@ import type { Brand, BrandVoice } from "@/lib/db/schema";
 
 type Props = {
   brands: Brand[];
+  initialBrandId?: string;
   onBrandsChange: (brands: Brand[]) => void;
   onCreateBrand: () => void;
   onBack: () => void;
@@ -21,8 +22,8 @@ const voices: { value: BrandVoice; label: string; detail: string }[] = [
   { value: "custom", label: "Custom", detail: "Describe your own brand voice" },
 ];
 
-export default function BrandStudio({ brands, onBrandsChange, onCreateBrand, onBack }: Props) {
-  const [selectedId, setSelectedId] = useState(brands[0]?.id ?? "");
+export default function BrandStudio({ brands, initialBrandId, onBrandsChange, onCreateBrand, onBack }: Props) {
+  const [selectedId, setSelectedId] = useState(initialBrandId || brands[0]?.id || "");
   const selected = useMemo(() => brands.find((brand) => brand.id === selectedId), [brands, selectedId]);
   const [form, setForm] = useState<Brand | null>(selected ?? null);
   const [pillarsText, setPillarsText] = useState("");
