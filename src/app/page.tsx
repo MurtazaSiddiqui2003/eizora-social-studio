@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { db } from "@/lib/db";
 import type { Brand } from "@/lib/db/schema";
+import BrandStudio from "@/components/brand-studio";
 
 const navigation = [
   { label: "Overview", icon: Grid2X2 },
@@ -26,6 +27,7 @@ function initials(name: string) {
 export default function DashboardPage() {
   const [brands, setBrands] = useState<Brand[]>([]);
   const [activeBrand, setActiveBrand] = useState("all");
+  const [activeSection, setActiveSection] = useState<"overview" | "brands">("overview");
   const [showBrandModal, setShowBrandModal] = useState(false);
   const [mobileNav, setMobileNav] = useState(false);
   const [brandName, setBrandName] = useState("");
@@ -100,7 +102,7 @@ export default function DashboardPage() {
           {navigation.map((item, index) => {
             const Icon = item.icon;
             return (
-              <button key={item.label} className={`nav-item ${index === 0 ? "nav-active" : ""}`} onClick={() => index === 2 ? setShowBrandModal(true) : undefined}>
+              <button key={item.label} className={`nav-item ${index === 0 && activeSection === "overview" ? "nav-active" : index === 2 && activeSection === "brands" ? "nav-active" : ""}`} onClick={() => { if (index === 0) setActiveSection("overview"); if (index === 2) setActiveSection("brands"); }}>
                 <Icon size={17} /><span>{item.label}</span>
                 {item.soon && <span className="nav-soon">SOON</span>}
               </button>
@@ -127,7 +129,7 @@ export default function DashboardPage() {
 
       <section className="main-panel">
         <header className="topbar">
-          <div className="topbar-left"><button className="icon-button mobile-menu" onClick={() => setMobileNav(true)} aria-label="Open menu"><Menu size={19} /></button><div className="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div></div>
+          <div className="topbar-left"><button className="icon-button mobile-menu" onClick={() => setMobileNav(true)} aria-label="Open menu"><Menu size={19} /></button><div className="breadcrumb">Workspace <span>/</span> <strong>{activeSection === "brands" ? "Brand Studio" : "Overview"}</strong></div></div>
           <div className="topbar-actions">
             <div className="search-box"><Search size={15} /><span>Search anything...</span><kbd><Command size={10} /> K</kbd></div>
             <button className="icon-button notification-button" aria-label="Notifications"><Bell size={17} /><i /></button>
@@ -135,7 +137,7 @@ export default function DashboardPage() {
           </div>
         </header>
 
-        <div className="page-content">
+        {activeSection === "brands" ? <BrandStudio brands={brands} onBrandsChange={setBrands} onCreateBrand={() => setShowBrandModal(true)} onBack={() => setActiveSection("overview")} /> : <div className="page-content">
           <div className="welcome-row">
             <div><div className="eyebrow"><span className="eyebrow-dot" /> YOUR CREATIVE WORKSPACE</div><h1>Make something <span>worth sharing.</span></h1><p className="welcome-subtitle">Your social media command centre. Ideas, content and campaigns — all in one place.</p></div>
             <button className="primary-button" onClick={() => setShowBrandModal(true)}><Plus size={17} /> Add a brand</button>
@@ -170,7 +172,7 @@ export default function DashboardPage() {
             </section>
           </div>
           <footer className="page-footer"><span>© 2026 Eizora Labs</span><span>We build. We improve. We grow.</span><a href="mailto:hello@eizoralabs.com"><CircleHelp size={13} /> Need help?</a></footer>
-        </div>
+        </div>}
       </section>
 
       {showBrandModal && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setShowBrandModal(false); }}><section className="brand-modal" role="dialog" aria-modal="true" aria-labelledby="brand-modal-title"><div className="modal-header"><div><div className="eyebrow"><span className="eyebrow-dot" /> BRAND STUDIO</div><h2 id="brand-modal-title">Create a brand profile</h2><p>Give each brand its own identity and creative direction.</p></div><button className="icon-button" onClick={() => setShowBrandModal(false)} aria-label="Close"><X size={18} /></button></div><form onSubmit={createBrand}><label>Brand name <input autoFocus required value={brandName} onChange={(event) => setBrandName(event.target.value)} placeholder="e.g. Featherhead Baby" /></label><label>Industry <input value={industry} onChange={(event) => setIndustry(event.target.value)} placeholder="e.g. Fashion, beauty, technology" /></label><label>Target audience <input value={audience} onChange={(event) => setAudience(event.target.value)} placeholder="Who are you creating content for?" /></label><label>Brand voice <select value={voice} onChange={(event) => setVoice(event.target.value as Brand["voice"])}><option value="professional">Professional</option><option value="friendly">Friendly</option><option value="bold">Bold</option><option value="playful">Playful</option><option value="minimal">Minimal</option><option value="custom">Customise later</option></select></label><div className="modal-actions"><button type="button" className="secondary-button" onClick={() => setShowBrandModal(false)}>Cancel</button><button type="submit" className="primary-button" disabled={saving || !brandName.trim()}>{saving ? "Creating..." : "Create brand"} <ArrowUpRight size={15} /></button></div></form></section></div>}
